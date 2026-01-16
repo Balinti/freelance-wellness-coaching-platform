@@ -1,0 +1,32 @@
+{
+  "name": "freelance-wellness-coaching-platform",
+  "version": "1.0.0",
+  "description": "A 10-min/day Desk Pain Reset micro-program for remote workers with a free 3-day triage, progress tracking, and optional paid async coach video feedback",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "@types/node": "^25.0.9",
+    "@types/react": "^19.2.8",
+    "autoprefixer": "^10.4.23",
+    "next": "^14.2.35",
+    "postcss": "^8.5.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "stripe": "^20.1.2",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/uuid": "^10.0.0"
+  }
+}
