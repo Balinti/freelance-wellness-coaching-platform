@@ -1,12 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useAuth } from '@/components/auth/AuthProvider'
-import Button from '@/components/ui/Button'
+import GoogleAuth from '@/components/GoogleAuth'
 
 export default function Header() {
-  const { isAuthenticated, signOut, loading } = useAuth()
-
   return (
     <header className="bg-white border-b border-gray-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,41 +24,13 @@ export default function Header() {
             <Link href="/progress" className="text-sm text-gray-600 hover:text-gray-900">
               Progress
             </Link>
-            {isAuthenticated && (
-              <Link href="/cohort" className="text-sm text-gray-600 hover:text-gray-900">
-                Cohort
-              </Link>
-            )}
+            <Link href="/try" className="text-sm text-gray-600 hover:text-gray-900">
+              Try Free
+            </Link>
           </nav>
 
           <div className="flex items-center gap-3">
-            {loading ? (
-              <div className="w-20 h-9 bg-gray-100 animate-pulse rounded-lg" />
-            ) : isAuthenticated ? (
-              <>
-                <Link href="/account">
-                  <Button variant="ghost" size="sm">
-                    Account
-                  </Button>
-                </Link>
-                <Button variant="outline" size="sm" onClick={signOut}>
-                  Sign Out
-                </Button>
-              </>
-            ) : (
-              <>
-                <Link href="/account?mode=signin">
-                  <Button variant="ghost" size="sm">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/try">
-                  <Button size="sm">
-                    Try Free
-                  </Button>
-                </Link>
-              </>
-            )}
+            <GoogleAuth />
           </div>
         </div>
       </div>
