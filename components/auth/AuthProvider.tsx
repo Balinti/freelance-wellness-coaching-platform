@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import { User, Session } from '@supabase/supabase-js'
-import { getSupabaseClient, isSupabaseAvailable } from '@/lib/supabase/client'
+import { getSupabaseClient } from '@/lib/supabase/client'
 
 interface AuthContextType {
   user: User | null
@@ -23,16 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (!isSupabaseAvailable()) {
-      setLoading(false)
-      return
-    }
-
     const supabase = getSupabaseClient()
-    if (!supabase) {
-      setLoading(false)
-      return
-    }
 
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -54,9 +45,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = async (email: string, password: string, fullName?: string) => {
     const supabase = getSupabaseClient()
-    if (!supabase) {
-      return { error: new Error('Authentication not available') }
-    }
 
     const { error } = await supabase.auth.signUp({
       email,
@@ -71,9 +59,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, password: string) => {
     const supabase = getSupabaseClient()
-    if (!supabase) {
-      return { error: new Error('Authentication not available') }
-    }
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -85,9 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     const supabase = getSupabaseClient()
-    if (supabase) {
-      await supabase.auth.signOut()
-    }
+    await supabase.auth.signOut()
     setUser(null)
     setSession(null)
   }
